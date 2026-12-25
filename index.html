@@ -700,6 +700,7 @@ function setMenu(open){
   burger.setAttribute("aria-label",open?"Закрыть меню":"Меню разделов");
   burger.innerHTML=open?ICONS.close:ICONS.burger;
   document.body.classList.toggle("lock",open);
+  setTimeout(function(){ burger.innerHTML = open ? ICONS.close : ICONS.burger; }, 0);
 }
 function setupMenu(){
   const menu=document.getElementById("menu"),burger=document.getElementById("burger");
@@ -710,7 +711,7 @@ function setupMenu(){
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape"&&menuState.open){setMenu(false);burger.focus({preventScroll:true});}
   });
-  document.addEventListener("click",function(e){
+  document.addEventListener("pointerdown",function(e){
     if(!menuState.open)return;
     if(e.target.closest("#menu")||e.target.closest("#burger"))return;
     setMenu(false);
