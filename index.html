@@ -38,6 +38,7 @@ html{zoom:var(--zoom);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrol
 body{margin:0;background:var(--bg);color:var(--text);
   font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   -webkit-font-smoothing:antialiased;letter-spacing:-.01em;transition:background .3s,color .3s}
+body.lock{overflow:hidden}
 img{max-width:100%;display:block}
 h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.12}
 p{margin:0}
@@ -90,10 +91,34 @@ code{font-family:inherit;font-weight:600;background:var(--surface-2);border:1px 
 .nav-link{padding:9px 13px;border-radius:9px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.72);white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;transition:all .15s}
 .nav-link:hover{color:#fff;background:rgba(255,255,255,.08);text-decoration:none}
 .nav-link.active{color:#fff;border-bottom-color:var(--hero-acc);border-radius:0}
-.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;flex:none;transition:transform .18s}
-.icon-btn:hover{transform:scale(1.06)}
+.nav-actions{display:flex;align-items:center;gap:8px;flex:none}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;flex:none;transition:transform .18s,background .18s,border-color .18s}
+.icon-btn:hover{transform:scale(1.06);background:rgba(255,255,255,.08)}
+.icon-btn[aria-expanded="true"]{background:rgba(255,255,255,.14);border-color:var(--hero-acc)}
 .icon-btn svg{width:19px;height:19px}
-@media (max-width:860px){.brand .bt{display:none}}
+.burger{display:grid}
+
+/* МОБИЛЬНОЕ МЕНЮ */
+.menu{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:49;background:var(--charcoal);
+  border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 22px 44px rgba(0,0,0,.35);
+  padding:12px var(--pad) 20px;display:grid;gap:4px;
+  max-height:calc(100vh - var(--nav-h));overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent;
+  transform:translateY(-10px);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease}
+.menu::-webkit-scrollbar{width:8px}
+.menu::-webkit-scrollbar-track{background:transparent}
+.menu::-webkit-scrollbar-thumb{background:rgba(255,255,255,.26);border:0;border-radius:8px}
+.menu.open{transform:none;opacity:1;pointer-events:auto}
+.menu a{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.85);font-size:17px;font-weight:600;
+  padding:13px 16px;border-radius:14px;min-height:52px;text-decoration:none;transition:background .18s,color .18s}
+.menu a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.menu a.active{background:color-mix(in srgb,var(--hero-acc) 20%,transparent);color:#fff}
+.menu a .mi{width:8px;height:8px;border-radius:50%;background:var(--hero-acc);opacity:.5;flex:none;transition:opacity .18s,transform .18s}
+.menu a.active .mi{opacity:1;transform:scale(1.25)}
+.menu .mnum{margin-left:auto;font-size:12.5px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.4)}
+@media (min-width:900px){.burger{display:none}.menu{display:none}}
+@media (max-width:899px){.nav-links{display:none}.nav-actions{margin-left:auto}}
+@media (max-width:900px){.brand .bt{display:none}}
 
 /* HERO */
 .hero{position:relative;overflow:hidden;background:var(--charcoal);color:#fff;padding:clamp(36px,6vw,72px) 0 clamp(32px,5vw,56px)}
@@ -293,6 +318,8 @@ const ICONS={
   image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
   warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
   spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>',
+  burger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5"/></svg>',
   git:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>',
@@ -363,9 +390,21 @@ function renderNav(){
       el("nav",{class:"nav-links","aria-label":"Разделы мастер-класса"},NAV.map(function(n){
         return el("a",{href:"#"+n.id,class:"nav-link","data-nav":n.id},n.label);
       })),
-      el("button",{class:"icon-btn",id:"themeBtn",type:"button","aria-label":"Переключить тему"})
+      el("div",{class:"nav-actions"},[
+        el("button",{class:"icon-btn",id:"themeBtn",type:"button","aria-label":"Переключить тему"}),
+        el("button",{class:"icon-btn burger",id:"burger",type:"button","aria-label":"Меню разделов","aria-expanded":"false","aria-controls":"menu",html:ICONS.burger})
+      ])
     ])
   ]);
+}
+function renderMenu(){
+  return el("nav",{class:"menu",id:"menu","aria-label":"Мобильное меню разделов"},NAV.map(function(n,i){
+    return el("a",{href:"#"+n.id,"data-nav":n.id},[
+      el("span",{class:"mi"}),
+      n.label,
+      el("span",{class:"mnum"},String(i+1).padStart(2,"0"))
+    ]);
+  }));
 }
 function renderHero(){
   return el("section",{id:"hero",class:"hero"},[
@@ -634,6 +673,7 @@ function render(){
   const app=document.getElementById("app");
   app.innerHTML="";
   app.appendChild(renderNav());
+  app.appendChild(renderMenu());
   const main=el("main",{});
   main.appendChild(renderHero());
   main.appendChild(renderPlan());
@@ -647,6 +687,35 @@ function render(){
   app.appendChild(el("div",{class:"toast",id:"toast",role:"status","aria-live":"polite"}));
   bindFrames(app);
   updatePromptOutput();
+}
+
+/* ===== Мобильное меню ===== */
+const menuState={open:false};
+function setMenu(open){
+  const menu=document.getElementById("menu"),burger=document.getElementById("burger");
+  if(!menu||!burger)return;
+  menuState.open=open;
+  menu.classList.toggle("open",open);
+  burger.setAttribute("aria-expanded",String(open));
+  burger.setAttribute("aria-label",open?"Закрыть меню":"Меню разделов");
+  burger.innerHTML=open?ICONS.close:ICONS.burger;
+  document.body.classList.toggle("lock",open);
+}
+function setupMenu(){
+  const menu=document.getElementById("menu"),burger=document.getElementById("burger");
+  burger.addEventListener("click",function(){setMenu(!menuState.open);});
+  menu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click",function(){setMenu(false);});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&menuState.open){setMenu(false);burger.focus({preventScroll:true});}
+  });
+  document.addEventListener("click",function(e){
+    if(!menuState.open)return;
+    if(e.target.closest("#menu")||e.target.closest("#burger"))return;
+    setMenu(false);
+  });
+  addEventListener("resize",function(){if(innerWidth>=900&&menuState.open)setMenu(false);},{passive:true});
 }
 
 /* ===== Тема ===== */
@@ -674,7 +743,7 @@ function setupTabs(){
   });
 }
 function setupSpy(){
-  const links=document.querySelectorAll(".nav-link");
+  const links=document.querySelectorAll(".nav-link, .menu a");
   const io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting){
@@ -704,7 +773,7 @@ function init(){
   render();
   document.getElementById("themeBtn").addEventListener("click",toggleTheme);
   applyTheme();
-  setupTabs();setupSpy();setupProgress();initReveal();
+  setupMenu();setupTabs();setupSpy();setupProgress();initReveal();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 </script>
